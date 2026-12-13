@@ -1,0 +1,232 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #060409;
+  background-image:
+    radial-gradient(circle at 50% 44%, #16091c 0%, #0a0510 55%, #060409 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  cursor: grab;
+}
+
+#viewport:active {
+  cursor: grabbing;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 65, 155, 0.045) 0%, transparent 52%),
+    radial-gradient(circle at 50% 50%, transparent 56%, rgba(3, 2, 6, 0.72) 100%);
+  z-index: 2;
+}
+
+/* Centered Ultra HD Play Overlay */
+.play-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.play-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.06);
+}
+
+.play-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+/* Soft Volumetric Ambient Aura Behind Button */
+.play-halo {
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 84, 172, 0.32) 0%,
+    rgba(218, 42, 132, 0.12) 48%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  animation: haloPulse 3.6s ease-in-out infinite;
+}
+
+/* Ultra HD Glassmorphic Pill Button */
+.play-btn {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  appearance: none;
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  padding: 18px 42px 18px 34px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* Multi-stop crisp glass surface */
+  background:
+    radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 224, 242, 0.22), transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 110, 184, 0.14) 38%, rgba(16, 9, 24, 0.86) 100%);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+
+  /* Layered physical bevel & deep ambient elevation */
+  box-shadow:
+    0 24px 60px -10px rgba(0, 0, 0, 0.82),
+    0 8px 24px -4px rgba(255, 64, 158, 0.24),
+    inset 0 1px 0 0 rgba(255, 244, 250, 0.45),
+    inset 0 -1px 0 0 rgba(255, 105, 180, 0.25),
+    0 0 0 1px rgba(255, 175, 218, 0.34);
+
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ultra-crisp inner specular hairline ring */
+.btn-inner-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 130, 195, 0.06) 50%, rgba(255, 185, 222, 0.18)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.85;
+}
+
+/* Periodic optical light sweep across the crystal surface */
+.btn-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 245, 252, 0.18) 46%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 245, 252, 0.18) 54%,
+    transparent 80%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  animation: opticalSweep 5.2s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+}
+
+/* High-DPI Vector Play Icon Container */
+.play-icon-wrap {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 150, 205, 0.28), rgba(255, 70, 160, 0.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 0 0 1px rgba(255, 175, 218, 0.32),
+    0 4px 12px rgba(255, 75, 165, 0.28);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease;
+}
+
+.play-svg {
+  width: 14px;
+  height: 14px;
+  transform: translateX(0.5px);
+  filter: drop-shadow(0 0 6px rgba(255, 120, 190, 0.75));
+}
+
+/* Crisp Subpixel Typography */
+.play-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe6f3 62%, #ffb6dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 10px rgba(255, 95, 175, 0.45));
+}
+
+.play-btn:hover {
+  transform: translateY(-2px) scale(1.045);
+  box-shadow:
+    0 30px 72px -10px rgba(0, 0, 0, 0.88),
+    0 12px 34px -2px rgba(255, 79, 163, 0.42),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 0 rgba(255, 130, 195, 0.38),
+    0 0 0 1px rgba(255, 205, 232, 0.62);
+}
+
+.play-btn:hover .play-icon-wrap {
+  transform: scale(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 1px rgba(255, 210, 235, 0.55),
+    0 0 16px rgba(255, 105, 180, 0.55);
+}
+
+.play-btn:active {
+  transform: translateY(0px) scale(0.975);
+}
+
+@keyframes haloPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes opticalSweep {
+  0%, 58% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}

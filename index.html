@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lilium 'Stargazer' — ASCII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+  <div class="vignette"></div>
+
+  <div class="play-overlay" id="playOverlay">
+    <div class="play-stage" id="playStage">
+      <div class="play-halo" aria-hidden="true"></div>
+      <button class="play-btn" id="playBtn" aria-label="Play">
+        <span class="btn-sheen" aria-hidden="true"></span>
+        <span class="btn-inner-ring" aria-hidden="true"></span>
+        <span class="play-icon-wrap" aria-hidden="true">
+          <svg class="play-svg" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff8fc" />
+                <stop offset="55%" stop-color="#ff9fd0" />
+                <stop offset="100%" stop-color="#ff4da6" />
+              </linearGradient>
+            </defs>
+            <path d="M8 5.6C8 4.82 8.85 4.34 9.52 4.74L19.45 10.64C20.11 11.03 20.11 11.97 19.45 12.36L9.52 18.26C8.85 18.66 8 18.18 8 17.4V5.6Z" fill="url(#playGrad)" />
+          </svg>
+        </span>
+        <span class="play-label">PLAY</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
